@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title">About This Blog</h1>
+        <p class="card-text">
+            This blog was created as a laboratory work for the "Internet Technologies" course.
+            It demonstrates a clean Django architecture with multiple apps:
+        </p>
+        <ul>
+            <li><strong>Core app</strong> - Main pages (home, about)</li>
+            <li><strong>Blog app</strong> - Post management (CRUD operations)</li>
+            <li><strong>Users app</strong> - Authentication and registration</li>
+        </ul>
+        <p>
+            Built with Django, MySQL, and Bootstrap 5.
+        </p>
+    </div>
+</div>
+{% endblock %}

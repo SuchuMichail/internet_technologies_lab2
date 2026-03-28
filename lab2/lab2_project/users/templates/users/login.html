@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">Login</h2>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Username</label>
+                        <input type="text"
+                               class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                               id="id_username"
+                               name="username"
+                               value="{{ form.username.value|default:'' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label">Password</label>
+                        <input type="password"
+                               class="form-control {% if form.password.errors %}is-invalid{% endif %}"
+                               id="id_password"
+                               name="password"
+                               required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <a href="{% url 'users:register' %}" class="btn btn-link">Don't have an account? Register</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

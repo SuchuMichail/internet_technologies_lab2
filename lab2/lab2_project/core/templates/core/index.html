@@ -1,0 +1,37 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="jumbotron p-5 bg-light rounded-3 mb-4">
+    <h1 class="display-4">Welcome to Django Blog!</h1>
+    <p class="lead">This is a simple blog built with Django following clean architecture principles.</p>
+    <hr class="my-4">
+    <p>Check out the latest posts below or create your own!</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'blog:post_list' %}" role="button">View All Posts</a>
+    <a class="btn btn-success btn-lg" href="{% url 'blog:post_create' %}" role="button">Create New Post</a>
+</div>
+
+<h2 class="mb-4">Latest Posts</h2>
+
+{% if latest_posts %}
+    <div class="row">
+        {% for post in latest_posts %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ post.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            By {{ post.author }} on {{ post.created_at|date:'Y-m-d' }}
+                        </h6>
+                        <p class="card-text">{{ post.content|truncatewords:30 }}</p>
+                        <a href="{% url 'blog:post_detail' post.pk %}" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No posts yet. <a href="{% url 'blog:post_create' %}">Create the first post!</a></p>
+{% endif %}
+{% endblock %}
